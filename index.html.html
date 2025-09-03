@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clínica Veterinária Vida Animal</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #4caf50;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #c8e6c9;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+      height: 60vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      max-width: 700px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2.section-title {
+      color: #4caf50;
+      margin-bottom: 1rem;
+      border-bottom: 3px solid #4caf50;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    .about p {
+      font-size: 1.1rem;
+      max-width: 700px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    .service-card h3 {
+      margin-bottom: 0.8rem;
+      color: #388e3c;
+    }
+
+    .team {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .team-member {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 220px;
+      text-align: center;
+      padding: 1rem;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .team-member:hover {
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    .team-member img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    .team-member h4 {
+      margin-bottom: 0.3rem;
+      color: #4caf50;
+    }
+
+    .team-member p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .contact form {
+      max-width: 500px;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .contact label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+      color: #4caf50;
+    }
+
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+      resize: vertical;
+    }
+
+    .contact button {
+      background: #4caf50;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1.1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .contact button:hover {
+      background: #388e3c;
+    }
+
+    footer {
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 1rem 2rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        margin-top: 0.5rem;
+      }
+
+      .hero h2 {
+        font-size: 2rem;
+      }
+
+      .team {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Vida Animal</h1>
+    <nav>
+      <a href="#about">Sobre</a>
+      <a href="#services">Serviços</a>
+      <a href="#team">Equipe</a>
+      <a href="#contact">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Cuidando do seu melhor amigo com amor e dedicação</h2>
+  </section>
+
+  <main>
+    <section id="about" class="about">
+      <h2 class="section-title">Sobre Nós</h2>
+      <p>
+        A Clínica Veterinária Vida Animal oferece atendimento completo para seu pet, com profissionais qualificados e um ambiente acolhedor. Nosso compromisso é garantir saúde e bem-estar para os animais de estimação.
+      </p>
+    </section>
+
+    <section id="services" class="services-section">
+      <h2 class="section-title">Nossos Serviços</h2>
+      <div class="services">
+        <div class="service-card">
+          <h3>Consultas Veterinárias</h3>
+          <p>Exames clínicos e diagnósticos para manter seu pet saudável.</p>
+        </div>
+        <div class="service-card">
+          <h3>Vacinação</h3>
+          <p>Vacinas atualizadas para prevenção de doenças.</p>
+        </div>
+        <div class="service-card">
+          <h3>Cirurgias</h3>
+          <p>Procedimentos cirúrgicos com segurança e cuidado.</p>
+        </div>
+        <div class="service-card">
+          <h3>Banho e Tosa</h3>
+          <p>Serviços de higiene e estética para seu pet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="team-section">
+      <h2 class="section-title">Nossa Equipe</h2>
+      <div class="team">
+        <div class="team-member">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dra. Ana Silva" />
+          <h4>Dra. Ana Silva</h4>
+          <p>Veterinária especialista em pequenos animais.</p>
+        </div>
+        <div class="team-member">
+          <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="Dr. Carlos Souza" />
+          <h4>Dr. Carlos Souza</h4>
+          <p>Cirurgião veterinário com 10 anos de experiência.</p>
+        </div>
+        <div class="team-member">
+          <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Juliana Costa" />
+          <h4>Juliana Costa</h4>
+          <p>Assistente veterinária e atendimento ao cliente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <h2 class="section-title">Contato</h2>
+      <form>
+        <label for="name">Nome</label>
+        <input type="text" id="name" name="name" placeholder="Seu nome" required />
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+
+        <label for="message">Mensagem</label>
+        <textarea id="message" name="message" rows="5" placeholder="Escreva sua mensagem" required></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2024 Clínica Veterinária Vida Animal - Todos os direitos reservados</p>
+  </footer>
+</body>
+</html>
